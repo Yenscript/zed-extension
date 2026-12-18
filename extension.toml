@@ -1,0 +1,11 @@
+id = "yenscript"
+name = "Yenscript"
+description = "Yenscript language support: syntax highlighting and bracket matching."
+version = "0.1.0"
+schema_version = 1
+authors = ["Yenscript"]
+repository = "https://github.com/Yenscript/zed-extension"
+
+[grammars.yenscript]
+repository = "https://github.com/Yenscript/zed-extension"
+rev = "0000000000000000000000000000000000000000"

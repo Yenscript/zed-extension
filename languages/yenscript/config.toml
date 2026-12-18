@@ -1,0 +1,7 @@
+name = "Yenscript"
+grammar = "yenscript"
+path_suffixes = ["ys", "ysp"]
+line_comments = ["// "]
+block_comment = ["/* ", " */"]
+tab_size = 4
+hard_tabs = false

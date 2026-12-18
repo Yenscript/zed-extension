@@ -1,0 +1,36 @@
+{
+  "name": "tree-sitter-yenscript",
+  "version": "0.1.0",
+  "description": "Yenscript grammar for Tree-sitter",
+  "license": "MIT",
+  "main": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "yenscript"
+  ],
+  "files": [
+    "grammar.js",
+    "queries",
+    "src",
+    "tree-sitter.json"
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.25.10"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.yenscript",
+      "file-types": [
+        "ys",
+        "ysp"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "yenscript"
+    }
+  ]
+}
