@@ -8,4 +8,4 @@ repository = "https://github.com/Yenscript/zed-extension"
 
 [grammars.yenscript]
 repository = "https://github.com/Yenscript/zed-extension"
-rev = "175cc4b86c3092d0930d57cdfc5d3594fc74a14c"
+rev = "7e09df3fad88663ed21640c4f195ec3b24618cbc"
