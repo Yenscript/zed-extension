@@ -4,3 +4,4 @@ build/
 parser.obj
 parser.lib
 parser.exp
+/grammars/

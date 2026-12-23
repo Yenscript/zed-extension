@@ -33,6 +33,21 @@ commit that contains the generated grammar files.
 
 ## Highlighted syntax
 
-Keywords, identifiers, type names, function and method names, properties,
-comments, strings (including interpolated strings), numbers, booleans, null,
-operators, punctuation, package names/aliases, annotations and host bindings.
+The grammar tracks the current Yenscript syntax:
+
+- functions, records, user-defined `enum` declarations, and native package
+  declarations (`native function`, `object`, `type`, `enum`);
+- `using package` and `using module` declarations, wildcard imports, and
+  selective `from ... import a, b;` imports;
+- primitive, `table<T>`, `map<K, V>`, `set<T>`, `option<T>`, `result<T, E>`,
+  named and package-qualified types;
+- `if`/`else`, `while`, `for`, `switch` statements and expressions, `return`,
+  `break`, and `continue`;
+- calls and method calls, member/property access, table and record literals,
+  interpolated strings, unary/binary/update expressions, and `if`/`switch`
+  expressions;
+- ownership directives, annotations, and host bindings.
+
+The extension provides syntax highlighting and bracket matching only; semantic
+diagnostics, hover information, formatting, and code actions require a language
+server and are not part of this repository.

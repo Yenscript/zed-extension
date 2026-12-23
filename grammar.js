@@ -22,6 +22,7 @@ module.exports = grammar({
         $.requires_declaration,
         $.annotation_statement,
         $.record_declaration,
+        $.enum_declaration,
         $.function_declaration,
         $.native_declaration,
         $.statement
@@ -30,14 +31,22 @@ module.exports = grammar({
     using_declaration: $ =>
       seq(
         "using",
-        "package",
+        choice("package", "module"),
         field("package", choice($.identifier, $.string)),
         optional(seq("as", field("alias", $.identifier))),
         ";"
       ),
 
     from_declaration: $ =>
-      seq("from", field("package", $.identifier), "import", "*", ";"),
+      seq(
+        "from",
+        field("package", $.identifier),
+        "import",
+        choice("*", commaSep1($.import_name)),
+        ";"
+      ),
+
+    import_name: $ => field("name", $.identifier),
 
     package_declaration: $ =>
       seq("package", field("name", $.identifier), ";"),
@@ -64,6 +73,23 @@ module.exports = grammar({
 
     field_declaration: $ =>
       seq(field("name", $.identifier), ":", field("type", $._type)),
+
+    enum_declaration: $ =>
+      seq(
+        "enum",
+        field("name", $.identifier),
+        "{",
+        optional(
+          seq(
+            $.enum_case,
+            repeat(seq(choice(";", ","), $.enum_case)),
+            optional(choice(";", ","))
+          )
+        ),
+        "}"
+      ),
+
+    enum_case: $ => field("name", $.identifier),
 
     function_declaration: $ =>
       seq(
@@ -201,16 +227,30 @@ module.exports = grammar({
       seq("while", "(", $.expression, ")", $.block),
 
     for_statement: $ =>
-      seq(
-        "for",
-        "(",
-        optional($._for_initializer),
-        ";",
-        optional($.expression),
-        ";",
-        optional($._for_step),
-        ")",
-        $.block
+      choice(
+        seq(
+          "for",
+          "(",
+          "const",
+          field("item", $.identifier),
+          ":",
+          field("type", $._type),
+          "in",
+          field("collection", $.expression),
+          ")",
+          $.block
+        ),
+        seq(
+          "for",
+          "(",
+          optional($._for_initializer),
+          ";",
+          optional($.expression),
+          ";",
+          optional($._for_step),
+          ")",
+          $.block
+        )
       ),
 
     _for_initializer: $ =>
@@ -249,7 +289,8 @@ module.exports = grammar({
         field("name", $.identifier),
         ":",
         field("type", $._type),
-        optional(seq("=", $.expression))
+        "=",
+        $.expression
       ),
 
     _constant_initializer: $ =>
@@ -280,6 +321,7 @@ module.exports = grammar({
       choice(
         $.primitive_type,
         $.table_type,
+        $.generic_type,
         alias("void", $.primitive_type),
         $.named_type
       ),
@@ -288,6 +330,17 @@ module.exports = grammar({
       choice("int", "bool", "float", "string"),
 
     table_type: $ => seq("table", "<", $._type, ">"),
+
+    generic_type: $ =>
+      seq(
+        field(
+          "name",
+          alias(choice("map", "set", "option", "result"), $.type_identifier)
+        ),
+        "<",
+        commaSep1($._type),
+        ">"
+      ),
 
     named_type: $ =>
       seq(
@@ -302,7 +355,6 @@ module.exports = grammar({
         $.string,
         $.interpolated_string,
         $.boolean,
-        $.null,
         $.parenthesized_expression,
         $.call_expression,
         $.method_call_expression,
@@ -441,8 +493,6 @@ module.exports = grammar({
     string: $ => token(/"(?:[^"\\\n\r]|\\.)*"/),
 
     boolean: $ => choice("true", "false"),
-
-    null: $ => "null",
   },
 });
 

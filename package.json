@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-yenscript",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Yenscript grammar for Tree-sitter",
   "license": "MIT",
   "main": "bindings/node",

@@ -8,14 +8,15 @@
 (interpolation_text) @string
 (number) @number
 (boolean) @boolean
-(null) @constant.builtin
 (identifier) @variable
 (type_identifier) @type
 (primitive_type) @type.builtin
+(generic_type name: (type_identifier) @type.builtin)
 
 [
   "using"
   "package"
+  "module"
   "as"
   "from"
   "import"
@@ -48,6 +49,8 @@
 (native_function_declaration name: (identifier) @function)
 (host_method_declaration name: (identifier) @function.method)
 (record_declaration name: (identifier) @type)
+(enum_declaration name: (identifier) @type)
+(enum_case name: (identifier) @constant)
 (native_object_declaration name: (identifier) @type)
 (native_type_declaration name: (identifier) @type)
 (native_enum_declaration name: (identifier) @type)
@@ -55,6 +58,7 @@
 (parameter name: (identifier) @variable.parameter)
 (field_declaration name: (identifier) @property)
 (field_initializer name: (identifier) @property)
+(import_name name: (identifier) @variable)
 (host_property_declaration name: (identifier) @property)
 (host_static_declaration name: (identifier) @property)
 
